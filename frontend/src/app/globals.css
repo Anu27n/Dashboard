@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    @apply antialiased;
+    touch-action: manipulation;
+  }
+
+  body {
+    @apply bg-surface-50 text-surface-900 font-sans;
+    overscroll-behavior: none;
+  }
+
+  /* Remove number input arrows */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  /* Touch-friendly button base */
+  .btn {
+    @apply inline-flex items-center justify-center font-medium rounded-xl
+           transition-all duration-150 active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100
+           min-h-[44px] px-4 text-sm select-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 
+           shadow-sm active:bg-primary-800;
+  }
+
+  .btn-success {
+    @apply btn bg-success text-white hover:bg-emerald-600;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-600;
+  }
+
+  .btn-warning {
+    @apply btn bg-warning text-white hover:bg-amber-600;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-surface-100 text-surface-700;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-surface-200 hover:border-primary-500 
+           hover:text-primary-600 text-surface-700;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-surface-100 overflow-hidden;
+  }
+
+  /* POS Item Grid Button */
+  .pos-item-btn {
+    @apply flex flex-col items-center justify-center p-3 rounded-xl
+           bg-white border-2 border-surface-100 
+           hover:border-primary-300 hover:shadow-md
+           active:scale-95 active:border-primary-500
+           transition-all duration-150 select-none
+           min-h-[80px] cursor-pointer;
+  }
+
+  .pos-item-btn.selected {
+    @apply border-primary-500 bg-primary-50 shadow-md;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-success { @apply badge bg-emerald-100 text-emerald-800; }
+  .badge-warning { @apply badge bg-amber-100 text-amber-800; }
+  .badge-danger  { @apply badge bg-red-100 text-red-800; }
+  .badge-info    { @apply badge bg-blue-100 text-blue-800; }
+  .badge-neutral { @apply badge bg-surface-100 text-surface-700; }
+
+  /* Table Status Colors */
+  .table-free     { @apply bg-emerald-100 border-emerald-300 text-emerald-800; }
+  .table-occupied { @apply bg-red-100 border-red-300 text-red-800; }
+  .table-reserved { @apply bg-amber-100 border-amber-300 text-amber-800; }
+  .table-blocked  { @apply bg-surface-200 border-surface-400 text-surface-600; }
+
+  /* KDS Card */
+  .kds-card {
+    @apply card p-4 relative;
+  }
+
+  .kds-card.new      { @apply border-l-4 border-l-blue-500; }
+  .kds-card.preparing { @apply border-l-4 border-l-amber-500; }
+  .kds-card.ready     { @apply border-l-4 border-l-emerald-500; }
+
+  /* Input styles */
+  .input {
+    @apply w-full rounded-xl border border-surface-200 px-4 py-3 
+           text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 
+           focus:border-primary-500 transition-colors min-h-[44px];
+  }
+
+  /* Mobile bottom bar */
+  .bottom-bar {
+    @apply fixed bottom-0 left-0 right-0 bg-white border-t border-surface-200 
+           px-4 py-3 z-50 safe-area-bottom;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@layer utilities {
+  .safe-area-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+  }
+
+  .safe-area-top {
+    padding-top: max(env(safe-area-inset-top, 0px), 12px);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
